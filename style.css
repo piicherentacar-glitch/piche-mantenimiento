@@ -193,3 +193,62 @@ footer{text-align:center;color:var(--gray);font-size:12px;padding:28px}
 @media print{.topbar,footer,.notice,.no-print,.modal-backdrop,.auth-gate,.toast{display:none!important}body{background:white}.container{max-width:none;margin:0;padding:0}.panel,.card{box-shadow:none;break-inside:avoid}}
 
 .alert .alert-edit{margin-left:8px;vertical-align:middle}
+
+/* ===== Mejoras de uso (móvil, avisos, diálogos, filtros) ===== */
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:3000;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px;font-weight:700}
+.skip-link:focus{left:8px}
+.filter-toggle{display:none;margin:0 0 8px}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--red)}
+.status-badge{white-space:nowrap}
+.alert .alert-complete{margin-left:8px;vertical-align:middle}
+.snack-box{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3000;display:grid;gap:8px;width:min(calc(100vw - 32px),460px);pointer-events:none}
+.snack{pointer-events:auto;padding:12px 16px;border-radius:12px;background:#1b1c1e;color:#fff;font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);animation:popIn .3s var(--ease) both;transition:opacity .35s,transform .35s}
+.snack-ok{background:#176c37}.snack-error{background:#a00000}
+.snack-out{opacity:0;transform:translateY(8px)}
+.confirm-dialog{max-width:460px}
+.confirm-body{padding:22px 22px 8px!important}
+.confirm-body p{margin:0;white-space:pre-line;line-height:1.5}
+.confirm-body h2{margin-bottom:12px}
+.confirm-actions{position:static!important;display:flex;justify-content:flex-end;gap:10px;margin:0!important;padding:14px 22px 20px!important;background:none!important}
+.confirm-actions button{min-width:120px!important}
+button.danger{background:#a00000}button.danger:hover{background:#7d0000}
+
+@media(max-width:650px){
+  /* Encabezado compacto: marca + salir en una fila, menú deslizable debajo */
+  .topbar{padding:8px 12px;gap:8px 10px;flex-wrap:wrap;align-items:center}
+  .brand{order:1;flex:1;min-width:0;gap:8px}
+  .brand-logo img{width:104px;height:auto}
+  .brand-text small{display:none}
+  .brand-text strong{font-size:14px}
+  .topbar-actions{order:2;flex:none}
+  #logout-button{padding:6px 10px;font-size:12px}
+  nav{order:3;width:100%;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{scroll-snap-align:center;padding:8px 12px}
+  .container{margin:12px auto}
+  /* Tablas como tarjetas */
+  .table-wrap{border:0;background:transparent;overflow:visible}
+  .table-wrap table{display:block;background:transparent}
+  .table-wrap thead{display:none}
+  .table-wrap tbody{display:block}
+  .table-wrap tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 0;box-shadow:var(--shadow)}
+  .table-wrap td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;padding:7px 14px;text-align:right;overflow-wrap:anywhere}
+  .table-wrap td::before{content:attr(data-label);flex:none;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);text-align:left}
+  .table-wrap td[colspan]::before{content:none}
+  .table-wrap td .toolbar{justify-content:flex-end}
+  .table-wrap td[data-label="Acciones"],.table-wrap td[data-label="Informe"]{justify-content:flex-end;border-top:1px solid #eeeff0;margin-top:4px;padding-top:10px}
+  .table-wrap td[data-label="Acciones"]::before,.table-wrap td[data-label="Informe"]::before{content:none}
+  /* Filtros plegables */
+  .filter-toggle{display:inline-flex}
+  .filter-bar:not(.open){display:none}
+  /* Avisos más discretos */
+  .toast{bottom:10px;padding:12px}
+  .toast-body ul{display:none}
+  .snack-box{bottom:12px}
+  /* Calendario compacto: solo la placa; el detalle está en la lista de abajo */
+  .calendar-grid .calendar-event{font-size:8px;padding:2px 1px;text-align:center;overflow:hidden}
+  .calendar-grid .calendar-event br,.calendar-grid .calendar-event b{display:none}
+  .calendar-grid .calendar-event strong{font-size:8px;letter-spacing:-.02em;display:block;overflow:hidden;text-overflow:clip}
+  .calendar-grid .calendar-day{min-height:54px;padding:2px}
+}
