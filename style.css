@@ -191,3 +191,5 @@ footer{text-align:center;color:var(--gray);font-size:12px;padding:28px}
 }
 @media(max-width:520px){.vehicle-photo-editor{grid-template-columns:1fr}.vehicle-photo-preview{width:100%;height:180px}}
 @media print{.topbar,footer,.notice,.no-print,.modal-backdrop,.auth-gate,.toast{display:none!important}body{background:white}.container{max-width:none;margin:0;padding:0}.panel,.card{box-shadow:none;break-inside:avoid}}
+
+.alert .alert-edit{margin-left:8px;vertical-align:middle}
