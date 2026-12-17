@@ -265,8 +265,8 @@ button.danger{background:#a00000}button.danger:hover{background:#7d0000}
 @media(min-width:1000px){.kpis:not(.compact){grid-template-columns:repeat(6,minmax(0,1fr))}}
 .kpis.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kpis.compact{margin:12px 0}
-.kpi{background:var(--surface,#fff);border:1px solid var(--line,#e3e4e6);border-top:4px solid #E30613;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
-.kpi.good{border-top-color:#176c37}.kpi.bad{border-top-color:#a00000}.kpi.warn{border-top-color:#b26a00}
+.kpi{background:var(--surface,#fff);border:1px solid var(--line,#e3e4e6);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
+.kpi.good .kpi-v{color:#176c37}.kpi.bad .kpi-v{color:#a00000}.kpi.warn .kpi-v{color:#b26a00}
 .kpi-l{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6b7078}
 .kpi-v{font-size:24px;line-height:1.15}
 .kpi-s{font-size:12px;color:#555}
