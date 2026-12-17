@@ -100,3 +100,12 @@ test("formato inválido devuelve 400, clave de copia inválida 400, y un fallo d
   assert.equal((await call("PUT", "state", { state: mk(3), baseRev: null })).status, 500);
   assert.equal(JSON.stringify(await store.get("state")), before);
 });
+
+test("GET /api/rev devuelve solo la revisión y exige sesión", async () => {
+  const { call, h } = await setup();
+  assert.equal((await h(new Request("http://x/api/rev"))).status, 401);
+  assert.deepEqual(await (await call("GET", "rev")).json(), { rev: null });
+  const put = await (await call("PUT", "state", { state: mk(), baseRev: null })).json();
+  const r = await (await call("GET", "rev")).json();
+  assert.deepEqual(r, { rev: put.rev });
+});

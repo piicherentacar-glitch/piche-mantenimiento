@@ -1,8 +1,8 @@
 // Service worker de PICHE Rent a Car: notificaciones + copia local para consulta sin conexión.
 // Estrategia: red primero (así cada despliegue se ve al instante) y, si no hay red, la última copia guardada.
 // Nunca guarda ni sirve datos de /api/: los datos viven solo en la nube y en la copia del navegador.
-const CACHE = 'piche-shell-v1';
-const SHELL = ['/', '/index.html', '/style.css', '/mejoras.js', '/app.js', '/logo.png'];
+const CACHE = 'piche-shell-v2';
+const SHELL = ['/', '/index.html', '/style.css', '/mejoras.js', '/metricas.js', '/panel.js', '/app.js', '/logo.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

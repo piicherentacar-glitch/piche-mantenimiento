@@ -67,7 +67,7 @@ export const createHandler = (getStoreFn) => async (req) => {
     if (email !== adminEmail || password !== adminPassword) return response(401, { error: "Correo o contraseña incorrectos." });
     return response(200, { token: makeToken(email) });
   }
-  if (path === "state" || path === "backups" || path === "backup") {
+  if (path === "state" || path === "rev" || path === "backups" || path === "backup") {
     if (!validToken(req)) return response(401, { error: "Sesión no válida o vencida. Inicia sesión nuevamente." });
     const store = getStoreFn("piche-maintenance-data");
     try {
@@ -80,6 +80,11 @@ export const createHandler = (getStoreFn) => async (req) => {
         if (Number.isNaN(dateFromKey(key))) return response(400, { error: "Clave de copia no válida." });
         const state = await store.get(key, { type: "json" });
         return state ? response(200, { state }) : response(404, { error: "Copia no encontrada." });
+      }
+      if (path === "rev" && req.method === "GET") {
+        // Solo la revisión (unos bytes): permite al panel detectar cambios sin descargar todo el estado.
+        const state = await store.get("state", { type: "json" });
+        return response(200, { rev: state?._updatedAt ?? null });
       }
       if (path === "state" && req.method === "GET") {
         const state = await store.get("state", { type: "json" });
