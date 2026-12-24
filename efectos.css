@@ -1,0 +1,84 @@
+/* PICHE · Efectos de interfaz. Todo lo que se mueve depende de html.fx (interruptor «Animaciones»). */
+
+/* Interruptor */
+.fx-switch{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgb(255 255 255 / .2);color:#fff;border-radius:999px;padding:5px 12px 5px 6px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;box-shadow:none;min-height:36px}
+.fx-switch:hover{background:rgb(255 255 255 / .08)}
+.fx-knob{width:34px;height:20px;border-radius:999px;background:#55585e;position:relative;flex:none;transition:background .2s}
+.fx-knob::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.fx-switch[aria-checked="true"] .fx-knob{background:#E30613}
+.fx-switch[aria-checked="true"] .fx-knob::after{transform:translateX(14px)}
+
+/* Barra de avance guiada por el desplazamiento */
+.fx-progress{position:fixed;left:0;top:0;height:3px;width:100%;background:#E30613;transform-origin:0 50%;transform:scaleX(0);z-index:900;pointer-events:none;display:none}
+html.fx .fx-progress{display:block}
+body.locked .fx-progress{display:none}
+
+/* Portada con parallax */
+.fx-hero{position:relative;overflow:hidden;border-radius:18px;background:#17181a;color:#fff;padding:26px 24px 0;margin-bottom:18px;isolation:isolate}
+.fx-hero h1{color:#fff;margin:4px 0 20px}
+.fx-kicker{margin:0;font-size:13px;color:#c9ccd1;font-weight:600}
+.fx-layer{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
+.fx-l1{width:420px;height:420px;right:-80px;top:-220px;background:radial-gradient(circle,rgb(227 6 19 / .75),transparent 68%)}
+.fx-l2{width:300px;height:300px;left:30%;top:20px;background:radial-gradient(circle,rgb(255 255 255 / .12),transparent 68%)}
+
+/* Cinta (marquee) */
+.fx-marquee{margin:0 -24px;border-top:1px solid rgb(255 255 255 / .12);overflow:hidden;background:rgb(0 0 0 / .25)}
+.fx-track{display:flex;flex-wrap:wrap;gap:8px 28px;padding:10px 24px;font-size:13px;font-weight:600}
+.fx-item.bad{color:#ff9b9b}.fx-item.dup{display:none}
+html.fx .fx-track{flex-wrap:nowrap;width:max-content;animation:fx-marquee var(--fx-dur,40s) linear infinite}
+html.fx .fx-item{white-space:nowrap}html.fx .fx-item.dup{display:inline}
+html.fx .fx-marquee:hover .fx-track{animation-play-state:paused}
+@keyframes fx-marquee{to{transform:translateX(calc(-50% - 14px))}}
+
+/* Sección fija */
+.fx-pin{margin-top:18px}
+.fx-pin-inner{background:var(--surface,#fff);border:1px solid var(--line,#e3e4e6);border-radius:18px;padding:24px;text-align:center}
+.fx-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fx-step strong{display:block;font-size:56px;line-height:1.1}
+.fx-step span{font-weight:700}.fx-step p{margin:6px 0 0;color:#55585e;font-size:14px}
+.fx-step.fx-bad strong{color:#a00000}.fx-step.fx-warn strong{color:#8a5200}.fx-step.fx-ok strong{color:#176c37}
+.fx-dots{display:none}
+html.fx .fx-pin{height:220vh}
+html.fx .fx-pin-inner{position:sticky;top:calc(var(--fx-top,80px) + 12px);min-height:300px;display:flex;flex-direction:column;justify-content:center}
+html.fx .fx-steps{display:grid;grid-template-columns:minmax(0,1fr)}
+html.fx .fx-step{grid-area:1/1;opacity:0;transform:translateY(24px) scale(.96);transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1)}
+html.fx .fx-step.active{opacity:1;transform:none}
+html.fx .fx-step strong{font-size:clamp(72px,14vw,128px)}
+html.fx .fx-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.fx-dots i{width:8px;height:8px;border-radius:999px;background:#d4d6d9;transition:width .3s,background .3s}
+.fx-dots i.active{width:26px;background:#E30613}
+
+/* Revelado al desplazar y texto */
+html.fx .fx-reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease var(--d,0ms),transform .65s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+html.fx .fx-reveal.in{opacity:1;transform:none}
+.fx-word{display:inline-block}
+html.fx .fx-word{animation:fx-word .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * 80ms)}
+@keyframes fx-word{from{opacity:0;transform:translateY(.6em);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(-20% 0 -20% 0)}}
+
+/* Estados al pasar el cursor y microinteracciones */
+html.fx button,html.fx .btn{transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .2s,background-color .2s,border-color .2s}
+html.fx button:active:not(:disabled),html.fx .btn:active{transform:scale(.95)}
+@media(hover:hover){
+  html.fx button:not(.fx-switch):not(nav button):not(.hbar):not(.legend-row):not(:disabled):hover,html.fx .btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgb(17 17 17 / .18)}
+  html.fx .alert{transition:transform .2s,box-shadow .2s}
+  html.fx .alert:hover{transform:translateX(4px);box-shadow:0 6px 18px rgb(17 17 17 / .09)}
+  html.fx .kpi,html.fx .fx-reveal.in.card{transition:transform .2s,box-shadow .2s,opacity .3s}
+  html.fx .kpi:hover,html.fx .fx-reveal.in.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgb(17 17 17 / .12)}
+  html.fx .table-wrap tbody tr{transition:background-color .15s}
+  html.fx .table-wrap tbody tr:hover{background:#faf1f1}
+  html.fx .btn-check:hover path{stroke-dasharray:24;animation:fx-draw .45s ease}
+}
+html.fx nav button{position:relative}
+html.fx nav button::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;background:currentColor;transform:scaleX(0);transition:transform .22s}
+html.fx nav button:hover::after,html.fx nav button:focus-visible::after{transform:scaleX(1)}
+@keyframes fx-draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+
+@media(max-width:650px){
+  .fx-switch span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fx-switch{padding:5px 6px}
+  .brand-text{display:none}
+  .fx-hero{padding:18px 16px 0}.fx-marquee{margin:0 -16px}
+  .fx-step strong{font-size:44px}
+  html.fx .fx-pin{height:190vh}
+}
+@media print{.fx-progress,.fx-switch{display:none!important}}

@@ -209,6 +209,12 @@ function costSummaryHtml(rows) {
 }
 
 /* ===== Completar un servicio y programar el siguiente ===== */
+async function confirmComplete(id) {
+  const m = state.maintenance.find((x) => Number(x.id) === Number(id));
+  if (!m) { completeMaint(id); return; }
+  const ok = await askConfirm('¿Quieres completar este mantenimiento?\n\nVehículo: ' + vehName(vehicle(m.vehicleId)) + '\nServicio: ' + (type(m.typeId)?.name || 'Mantenimiento'), { ok: 'Sí, completar', cancel: 'No' });
+  if (ok) completeMaint(id);
+}
 function completeMaint(id) {
   const old = state.maintenance.find((m) => Number(m.id) === Number(id));
   if (!old) { notify('No se encontró el mantenimiento.', 'error'); return; }
