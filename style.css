@@ -314,3 +314,10 @@ details.panel>summary{cursor:pointer;font-weight:700;padding:2px 0}
 .nowrap{white-space:nowrap}
 .chart-scroll{overflow-x:auto}
 @media(max-width:650px){.chart-scroll .chart-svg{min-width:560px}.table-wrap td .nowrap{white-space:nowrap}}
+
+/* Botón de completar (check) */
+.btn-check,.btn-check.small{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#176c37;color:#fff}
+.btn-check:hover{background:#0f5229}
+.alert:has(.btn-check){padding-right:64px;min-height:52px}
+.alert .alert-complete{position:absolute;right:12px;top:0;bottom:0;margin:auto}
+@media(max-width:650px){.btn-check,.btn-check.small{width:44px;height:44px;min-width:44px;min-height:44px}}
