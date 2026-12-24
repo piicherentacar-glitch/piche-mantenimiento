@@ -321,3 +321,18 @@ details.panel>summary{cursor:pointer;font-weight:700;padding:2px 0}
 .alert:has(.btn-check){padding-right:64px;min-height:52px}
 .alert .alert-complete{position:absolute;right:12px;top:0;bottom:0;margin:auto}
 @media(max-width:650px){.btn-check,.btn-check.small{width:44px;height:44px;min-width:44px;min-height:44px}}
+
+/* Botones de icono: editar (lápiz) y borrar (basurero) */
+.btn-icon{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-shadow:none;border:1px solid transparent}
+.btn-edit,.btn-edit:hover{background:#1b1c1e;color:#fff}
+.btn-del{background:#ffe1e1;color:#a00000}.btn-del:hover,.btn-del:focus-visible{background:#a00000;color:#fff}
+.btn-icon svg{display:block;overflow:visible}
+.ic-pencil,.ic-lid{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.ic-lid{transform-origin:20px 7px;transform-box:view-box}
+.btn-edit:hover .ic-pencil,.btn-edit:focus-visible .ic-pencil{transform:rotate(-14deg) translate(1px,-1px)}
+.btn-del:hover .ic-lid,.btn-del:focus-visible .ic-lid{transform:rotate(18deg) translateY(-1px)}
+.btn-icon:active{transform:scale(.92)}
+.alert .alert-edit{margin-left:8px;vertical-align:middle}
+.table-wrap td .toolbar{flex-wrap:nowrap}
+@media(max-width:650px){.btn-icon{width:44px;height:44px;min-width:44px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.ic-pencil,.ic-lid{transition:none}}
